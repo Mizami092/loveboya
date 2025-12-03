@@ -1,0 +1,2087 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💕 给博雅的特别礼物</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Microsoft YaHei', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* 星星背景 */
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 2s infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+
+        /* 漂浮的爱心 */
+        .floating-hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 20px;
+            animation: floatUp 6s linear infinite;
+            opacity: 0.6;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.6;
+            }
+            90% {
+                opacity: 0.6;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* 主容器 */
+        .container {
+            position: relative;
+            z-index: 10;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        /* 游戏面板 */
+        .game-panel {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 30px;
+            padding: 40px;
+            max-width: 650px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            animation: slideUp 0.8s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .game-title {
+            font-size: 28px;
+            color: #e91e63;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .game-description {
+            color: #666;
+            margin-bottom: 30px;
+            line-height: 1.8;
+        }
+
+        /* 进度条 */
+        .progress-bar {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .progress-dot {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: #ddd;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            color: white;
+            transition: all 0.3s;
+        }
+
+        .progress-dot.active {
+            background: linear-gradient(135deg, #ff6b6b, #ff8e53);
+            transform: scale(1.2);
+        }
+
+        .progress-dot.completed {
+            background: linear-gradient(135deg, #56ab2f, #a8e063);
+        }
+
+        /* 按钮样式 */
+        .btn {
+            padding: 15px 40px;
+            font-size: 18px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin: 10px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #e91e63, #ff6b6b);
+            color: white;
+            box-shadow: 0 10px 30px rgba(233, 30, 99, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(233, 30, 99, 0.5);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+
+        /* 隐藏的场景 */
+        .scene {
+            display: none;
+        }
+
+        .scene.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* ========== 第一关：接住爱心 ========== */
+        .catch-game {
+            position: relative;
+            width: 100%;
+            height: 300px;
+            background: linear-gradient(to bottom, #87ceeb, #e0f7fa);
+            border-radius: 20px;
+            overflow: hidden;
+            margin: 20px 0;
+        }
+
+        .catcher {
+            position: absolute;
+            bottom: 10px;
+            width: 60px;
+            height: 40px;
+            background: linear-gradient(135deg, #ff6b6b, #ee5a5a);
+            border-radius: 10px;
+            transition: left 0.1s ease-out;
+        }
+
+        .falling-item {
+            position: absolute;
+            font-size: 30px;
+            animation: fall linear forwards;
+        }
+
+        @keyframes fall {
+            from { top: -50px; }
+            to { top: 320px; }
+        }
+
+        .score-display {
+            font-size: 24px;
+            color: #e91e63;
+            margin: 15px 0;
+        }
+
+        /* ========== 第二关：打地鼠 ========== */
+        .whack-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin: 20px auto;
+            max-width: 350px;
+        }
+
+        .whack-hole {
+            aspect-ratio: 1;
+            background: linear-gradient(to bottom, #8B4513, #654321);
+            border-radius: 50%;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            box-shadow: inset 0 -10px 20px rgba(0,0,0,0.3);
+        }
+
+        .whack-target {
+            position: absolute;
+            bottom: -60px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 40px;
+            transition: bottom 0.1s ease-out;
+        }
+
+        .whack-target.show {
+            bottom: 10px;
+        }
+
+        .whack-target.hit {
+            animation: hitEffect 0.3s ease;
+        }
+
+        @keyframes hitEffect {
+            0% { transform: translateX(-50%) scale(1); }
+            50% { transform: translateX(-50%) scale(1.3); }
+            100% { transform: translateX(-50%) scale(0); }
+        }
+
+        /* ========== 第三关：记忆翻牌 ========== */
+        .memory-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin: 20px 0;
+        }
+
+        .memory-card {
+            aspect-ratio: 1;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 15px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            transition: transform 0.3s, background 0.3s;
+            transform-style: preserve-3d;
+        }
+
+        .memory-card:hover {
+            transform: scale(1.05);
+        }
+
+        .memory-card.flipped {
+            background: linear-gradient(135deg, #ff6b6b, #ff8e53);
+            transform: rotateY(180deg);
+        }
+
+        .memory-card.matched {
+            background: linear-gradient(135deg, #56ab2f, #a8e063);
+            animation: pulse 0.5s;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        /* ========== 第四关：爱心连连看 ========== */
+        .match-grid {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 5px;
+            margin: 20px auto;
+            max-width: 400px;
+        }
+
+        .match-tile {
+            aspect-ratio: 1;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 8px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            transition: all 0.2s;
+        }
+
+        .match-tile:hover {
+            transform: scale(1.1);
+        }
+
+        .match-tile.selected {
+            background: linear-gradient(135deg, #ff6b6b, #ff8e53);
+            box-shadow: 0 0 15px rgba(255, 107, 107, 0.8);
+        }
+
+        .match-tile.matched {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        /* ========== 第五关：抽奖转盘 ========== */
+        .wheel-container {
+            position: relative;
+            width: 280px;
+            height: 280px;
+            margin: 20px auto;
+        }
+
+        .wheel {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: conic-gradient(
+                #ff6b6b 0deg 60deg,
+                #feca57 60deg 120deg,
+                #48dbfb 120deg 180deg,
+                #ff9ff3 180deg 240deg,
+                #54a0ff 240deg 300deg,
+                #5f27cd 300deg 360deg
+            );
+            transition: transform 4s cubic-bezier(0.17, 0.67, 0.12, 0.99);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 30px rgba(0,0,0,0.3);
+        }
+
+        .wheel-center {
+            width: 60px;
+            height: 60px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+        }
+
+        .wheel-pointer {
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 30px;
+            filter: drop-shadow(0 3px 5px rgba(0,0,0,0.3));
+        }
+
+        /* ========== 第六关：Flappy Love ========== */
+        .flappy-game {
+            position: relative;
+            width: 100%;
+            height: 350px;
+            background: linear-gradient(to bottom, #87CEEB 0%, #E0F6FF 100%);
+            border-radius: 20px;
+            overflow: hidden;
+            margin: 15px 0;
+            cursor: pointer;
+        }
+
+        .flappy-bird {
+            position: absolute;
+            left: 80px;
+            top: 150px;
+            font-size: 35px;
+            z-index: 10;
+            transition: transform 0.1s;
+            filter: drop-shadow(2px 2px 3px rgba(0,0,0,0.3));
+        }
+
+        .flappy-bird.flap {
+            transform: rotate(-20deg);
+        }
+
+        .flappy-bird.fall {
+            transform: rotate(20deg);
+        }
+
+        .flappy-pipe {
+            position: absolute;
+            width: 60px;
+            background: linear-gradient(to right, #73c942, #55a630, #73c942);
+            border: 3px solid #2d6a4f;
+            border-radius: 5px;
+        }
+
+        .flappy-pipe-top {
+            top: 0;
+            border-top: none;
+            border-radius: 0 0 5px 5px;
+        }
+
+        .flappy-pipe-top::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: -8px;
+            width: 76px;
+            height: 30px;
+            background: linear-gradient(to right, #73c942, #55a630, #73c942);
+            border: 3px solid #2d6a4f;
+            border-radius: 5px;
+        }
+
+        .flappy-pipe-bottom {
+            bottom: 0;
+            border-bottom: none;
+            border-radius: 5px 5px 0 0;
+        }
+
+        .flappy-pipe-bottom::before {
+            content: '';
+            position: absolute;
+            top: -15px;
+            left: -8px;
+            width: 76px;
+            height: 30px;
+            background: linear-gradient(to right, #73c942, #55a630, #73c942);
+            border: 3px solid #2d6a4f;
+            border-radius: 5px;
+        }
+
+        .flappy-ground {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 200%;
+            height: 40px;
+            background: linear-gradient(to bottom, #8B4513, #654321);
+        }
+
+        .flappy-start-hint {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 24px;
+            color: #e91e63;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(255,255,255,0.8);
+            z-index: 20;
+            animation: pulse 1s infinite;
+        }
+
+        .flappy-cloud {
+            position: absolute;
+            font-size: 40px;
+            opacity: 0.7;
+            z-index: 1;
+        }
+
+        .wheel-label {
+            position: absolute;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        /* ========== 第六关：画爱心 ========== */
+        .draw-canvas-container {
+            position: relative;
+            margin: 20px auto;
+        }
+
+        #drawCanvas {
+            border: 3px dashed #e91e63;
+            border-radius: 20px;
+            background: #fff5f5;
+            cursor: crosshair;
+            touch-action: none;
+        }
+
+        .draw-hint-image {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 150px;
+            opacity: 0.15;
+            pointer-events: none;
+        }
+
+        .draw-progress {
+            margin-top: 15px;
+            height: 20px;
+            background: #eee;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .draw-progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #ff6b6b, #ff8e53);
+            transition: width 0.3s;
+            border-radius: 10px;
+        }
+
+        /* ========== 第七关：爱情密码 ========== */
+        .lock-container {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin: 30px 0;
+        }
+
+        .lock-digit {
+            width: 50px;
+            height: 60px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            color: white;
+            cursor: pointer;
+            user-select: none;
+            transition: all 0.2s;
+        }
+
+        .lock-digit:hover {
+            transform: scale(1.1);
+        }
+
+        .lock-hint {
+            color: #e91e63;
+            font-size: 16px;
+            margin-top: 20px;
+        }
+
+        /* ========== 第八关：爱情问答 ========== */
+        .quiz-option {
+            display: block;
+            width: 100%;
+            padding: 15px 20px;
+            margin: 10px 0;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            border-radius: 15px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: left;
+        }
+
+        .quiz-option:hover {
+            transform: translateX(10px);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .quiz-option.correct {
+            background: linear-gradient(135deg, #56ab2f, #a8e063);
+            animation: pulse 0.5s;
+        }
+
+        .quiz-option.wrong {
+            background: linear-gradient(135deg, #ff6b6b, #ee5a5a);
+            animation: shake 0.5s;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+
+        /* ========== 第九关：打字表白 ========== */
+        .typing-display {
+            font-size: 20px;
+            color: #333;
+            min-height: 60px;
+            margin: 20px 0;
+            padding: 20px;
+            background: #f9f9f9;
+            border-radius: 15px;
+            border: 2px dashed #e91e63;
+        }
+
+        .typing-input {
+            width: 100%;
+            padding: 15px;
+            font-size: 18px;
+            border: 2px solid #e91e63;
+            border-radius: 15px;
+            outline: none;
+            transition: all 0.3s;
+        }
+
+        .typing-input:focus {
+            box-shadow: 0 0 20px rgba(233, 30, 99, 0.3);
+        }
+
+        /* ========== 最终表白页面 ========== */
+        .confession-scene {
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #fecfef 100%);
+            border-radius: 30px;
+            padding: 50px;
+        }
+
+        .confession-title {
+            font-size: 48px;
+            color: #e91e63;
+            margin-bottom: 30px;
+            animation: heartbeat 1.5s infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .confession-text {
+            font-size: 20px;
+            color: #333;
+            line-height: 2;
+            margin: 30px 0;
+        }
+
+        .confession-image {
+            font-size: 100px;
+            margin: 30px 0;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .love-buttons {
+            margin-top: 40px;
+        }
+
+        .btn-yes {
+            background: linear-gradient(135deg, #56ab2f, #a8e063);
+            font-size: 24px;
+            padding: 20px 60px;
+        }
+
+        .btn-no {
+            background: #999;
+            font-size: 14px;
+            padding: 10px 20px;
+            position: relative;
+        }
+
+        /* 烟花效果 */
+        .firework-particle {
+            position: fixed;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            pointer-events: none;
+            animation: explode 1s forwards;
+        }
+
+        @keyframes explode {
+            0% {
+                transform: translate(0, 0) scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: translate(var(--tx), var(--ty)) scale(0);
+                opacity: 0;
+            }
+        }
+
+        /* 彩带效果 */
+        .confetti {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 999;
+        }
+
+        .confetti-piece {
+            position: absolute;
+            width: 10px;
+            height: 20px;
+            animation: confettiFall 4s linear forwards;
+        }
+
+        @keyframes confettiFall {
+            0% {
+                transform: translateY(-100px) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        /* 音乐控制 */
+        .music-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.9);
+            border: none;
+            cursor: pointer;
+            font-size: 24px;
+            z-index: 100;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s;
+        }
+
+        .music-toggle:hover {
+            transform: scale(1.1);
+        }
+
+        /* 提示信息 */
+        .hint {
+            color: #999;
+            font-size: 14px;
+            margin-top: 15px;
+        }
+
+        /* 抽奖结果 */
+        .prize-result {
+            font-size: 24px;
+            color: #e91e63;
+            margin: 20px 0;
+            padding: 15px;
+            background: linear-gradient(135deg, #fff5f5, #ffe0e0);
+            border-radius: 15px;
+            display: none;
+        }
+
+        .prize-result.show {
+            display: block;
+            animation: slideUp 0.5s ease;
+        }
+
+        /* 倒计时 */
+        .countdown {
+            font-size: 48px;
+            color: #e91e63;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <!-- 星星背景 -->
+    <div class="stars" id="stars"></div>
+
+    <!-- 漂浮爱心 -->
+    <div class="floating-hearts" id="floating-hearts"></div>
+
+    <!-- 音乐控制按钮 -->
+    <button class="music-toggle" id="musicToggle">🎵</button>
+
+    <div class="container">
+        <!-- ========== 开始页面 ========== -->
+        <div class="game-panel scene active" id="scene-start">
+            <h1 class="game-title">💌 给博雅的神秘礼物</h1>
+            <p class="game-description">
+                亲爱的博雅，这是我为你准备的特别礼物~<br>
+                完成10个小挑战，就能解锁我想对你说的话！<br>
+                准备好了吗？💕
+            </p>
+            <div class="progress-bar">
+                <div class="progress-dot active">1</div>
+                <div class="progress-dot">2</div>
+                <div class="progress-dot">3</div>
+                <div class="progress-dot">4</div>
+                <div class="progress-dot">5</div>
+                <div class="progress-dot">6</div>
+                <div class="progress-dot">7</div>
+                <div class="progress-dot">8</div>
+                <div class="progress-dot">9</div>
+                <div class="progress-dot">10</div>
+            </div>
+            <button class="btn btn-primary" onclick="startGame()">开始冒险 💝</button>
+        </div>
+
+        <!-- ========== 第一关：接住爱心 ========== -->
+        <div class="game-panel scene" id="scene-catch">
+            <h2 class="game-title">🎮 第一关：接住我的爱</h2>
+            <p class="game-description">用鼠标/手指移动接住掉落的爱心，接住10颗就过关！<br>小心炸弹哦~</p>
+            <div class="progress-bar" id="progress-1"></div>
+            <div class="score-display">爱心：<span id="catchScore">0</span> / 10</div>
+            <div class="catch-game" id="catchGame">
+                <div class="catcher" id="catcher"></div>
+            </div>
+            <p class="hint">移动鼠标/手指控制篮子</p>
+        </div>
+
+        <!-- ========== 第二关：打地鼠（打爱心） ========== -->
+        <div class="game-panel scene" id="scene-whack">
+            <h2 class="game-title">🔨 第二关：捕捉爱心</h2>
+            <p class="game-description">快速点击冒出来的爱心！点中15个就过关~</p>
+            <div class="progress-bar" id="progress-2"></div>
+            <div class="score-display">捕获：<span id="whackScore">0</span> / 15</div>
+            <div class="countdown" id="whackCountdown">准备...</div>
+            <div class="whack-grid" id="whackGrid">
+                <div class="whack-hole"><div class="whack-target">❤️</div></div>
+                <div class="whack-hole"><div class="whack-target">❤️</div></div>
+                <div class="whack-hole"><div class="whack-target">❤️</div></div>
+                <div class="whack-hole"><div class="whack-target">❤️</div></div>
+                <div class="whack-hole"><div class="whack-target">❤️</div></div>
+                <div class="whack-hole"><div class="whack-target">❤️</div></div>
+                <div class="whack-hole"><div class="whack-target">❤️</div></div>
+                <div class="whack-hole"><div class="whack-target">❤️</div></div>
+                <div class="whack-hole"><div class="whack-target">❤️</div></div>
+            </div>
+        </div>
+
+        <!-- ========== 第三关：记忆翻牌 ========== -->
+        <div class="game-panel scene" id="scene-memory">
+            <h2 class="game-title">🧠 第三关：心有灵犀</h2>
+            <p class="game-description">翻开卡片，找到所有配对的图案！</p>
+            <div class="progress-bar" id="progress-3"></div>
+            <div class="memory-grid" id="memoryGrid"></div>
+        </div>
+
+        <!-- ========== 第四关：连连看 ========== -->
+        <div class="game-panel scene" id="scene-match">
+            <h2 class="game-title">🔗 第四关：爱心连连看</h2>
+            <p class="game-description">点击两个相同的图案消除它们！消除所有图案过关~</p>
+            <div class="progress-bar" id="progress-4"></div>
+            <div class="score-display">剩余：<span id="matchRemaining">24</span></div>
+            <div class="match-grid" id="matchGrid"></div>
+        </div>
+
+        <!-- ========== 第五关：抽奖转盘 ========== -->
+        <div class="game-panel scene" id="scene-wheel">
+            <h2 class="game-title">🎰 第五关：命运转盘</h2>
+            <p class="game-description">转动转盘，抽到"过关"就能继续！</p>
+            <div class="progress-bar" id="progress-5"></div>
+            <div class="wheel-container">
+                <div class="wheel-pointer">📍</div>
+                <div class="wheel" id="wheel">
+                    <div class="wheel-center">💕</div>
+                </div>
+            </div>
+            <div class="prize-result" id="prizeResult"></div>
+            <button class="btn btn-primary" id="spinBtn" onclick="spinWheel()">转动命运 🎲</button>
+        </div>
+
+        <!-- ========== 第六关：Flappy Love ========== -->
+        <div class="game-panel scene" id="scene-flappy">
+            <h2 class="game-title">🐦 第六关：爱的飞翔</h2>
+            <p class="game-description">点击屏幕让爱心飞翔，穿过5个障碍就过关！<br>别撞到管道哦~</p>
+            <div class="progress-bar" id="progress-6"></div>
+            <div class="score-display">通过：<span id="flappyScore">0</span> / 5</div>
+            <div class="flappy-game" id="flappyGame">
+                <div class="flappy-bird" id="flappyBird">💕</div>
+                <div class="flappy-start-hint" id="flappyStartHint">点击开始</div>
+            </div>
+            <p class="hint">点击或按空格键让爱心飞起来</p>
+        </div>
+
+        <!-- ========== 第七关：画爱心 ========== -->
+        <div class="game-panel scene" id="scene-draw">
+            <h2 class="game-title">🎨 第七关：画出你的爱</h2>
+            <p class="game-description">在画布上画一个爱心！填充度达到60%即可过关~</p>
+            <div class="progress-bar" id="progress-7"></div>
+            <div class="draw-canvas-container">
+                <div class="draw-hint-image">❤️</div>
+                <canvas id="drawCanvas" width="300" height="300"></canvas>
+            </div>
+            <div class="draw-progress">
+                <div class="draw-progress-bar" id="drawProgressBar" style="width: 0%"></div>
+            </div>
+            <p class="hint">用鼠标或手指在画布上画爱心</p>
+            <button class="btn btn-secondary" onclick="clearCanvas()">清除重画 🗑️</button>
+        </div>
+
+        <!-- ========== 第八关：爱情密码 ========== -->
+        <div class="game-panel scene" id="scene-lock">
+            <h2 class="game-title">🔐 第八关：爱情密码</h2>
+            <p class="game-description">点击数字调整密码，解开爱的锁！</p>
+            <div class="progress-bar" id="progress-8"></div>
+            <div class="lock-container" id="lockContainer">
+                <div class="lock-digit" data-index="0">0</div>
+                <div class="lock-digit" data-index="1">0</div>
+                <div class="lock-digit" data-index="2">0</div>
+                <div class="lock-digit" data-index="3">0</div>
+            </div>
+            <p class="lock-hint">💡 提示：我们在一起的日期 (月月日日)</p>
+            <button class="btn btn-primary" onclick="checkLock()">确认 💕</button>
+        </div>
+
+        <!-- ========== 第九关：爱情问答 ========== -->
+        <div class="game-panel scene" id="scene-quiz">
+            <h2 class="game-title">💬 第九关：你了解我吗？</h2>
+            <p class="game-description">回答关于我们的问题~</p>
+            <div class="progress-bar" id="progress-9"></div>
+            <div id="quizContent"></div>
+        </div>
+
+        <!-- ========== 第十关：打字表白 ========== -->
+        <div class="game-panel scene" id="scene-typing">
+            <h2 class="game-title">⌨️ 最后一关：完成爱的咒语</h2>
+            <p class="game-description">输入下面的文字，解锁最终惊喜！</p>
+            <div class="progress-bar" id="progress-10"></div>
+            <div class="typing-display" id="typingDisplay">我爱你博雅</div>
+            <input type="text" class="typing-input" id="typingInput" placeholder="在这里输入...">
+            <p class="hint">输入完成后会自动解锁</p>
+        </div>
+
+        <!-- ========== 最终表白页面 ========== -->
+        <div class="game-panel confession-scene scene" id="scene-confession">
+            <div class="confession-image">💕</div>
+            <h1 class="confession-title">博雅，恭喜通关！</h1>
+            <div class="confession-text">
+                亲爱的博雅，还记得我们在车站第一次见面吗？<br><br>
+                从那一刻起，你就成了我生命中最特别的存在<br><br>
+                谢谢你一直陪在我身边<br>
+                每一天有你，都是最好的日子<br><br>
+                未来的路，我想继续牵着你的手一起走<br><br>
+                ❤️ <strong>我爱你，刘博雅</strong> ❤️
+            </div>
+            <div class="love-buttons">
+                <button class="btn btn-yes" onclick="sayYes()">我也爱你！💕</button>
+                <br><br>
+                <button class="btn btn-no" id="btnNo">让我考虑一下...</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 彩带容器 -->
+    <div class="confetti" id="confetti"></div>
+
+    <script>
+        // ==================== 全局变量 ====================
+        const TOTAL_LEVELS = 10;
+        let currentLevel = 1;
+
+        // ==================== 初始化 ====================
+        function createStars() {
+            const container = document.getElementById('stars');
+            for (let i = 0; i < 100; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.width = Math.random() * 3 + 1 + 'px';
+                star.style.height = star.style.width;
+                star.style.animationDelay = Math.random() * 2 + 's';
+                container.appendChild(star);
+            }
+        }
+
+        function createFloatingHearts() {
+            const container = document.getElementById('floating-hearts');
+            const hearts = ['💕', '💖', '💗', '💓', '💘', '❤️'];
+
+            setInterval(() => {
+                const heart = document.createElement('div');
+                heart.className = 'heart';
+                heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.animationDuration = (4 + Math.random() * 4) + 's';
+                heart.style.fontSize = (15 + Math.random() * 20) + 'px';
+                container.appendChild(heart);
+                setTimeout(() => heart.remove(), 8000);
+            }, 500);
+        }
+
+        // 更新进度条
+        function updateProgressBar(level) {
+            const progressBars = document.querySelectorAll('.progress-bar');
+            progressBars.forEach(bar => {
+                if (bar.id && bar.id.startsWith('progress-')) {
+                    bar.innerHTML = '';
+                    for (let i = 1; i <= TOTAL_LEVELS; i++) {
+                        const dot = document.createElement('div');
+                        dot.className = 'progress-dot';
+                        if (i < level) {
+                            dot.classList.add('completed');
+                            dot.textContent = '✓';
+                        } else if (i === level) {
+                            dot.classList.add('active');
+                            dot.textContent = i;
+                        } else {
+                            dot.textContent = i;
+                        }
+                        bar.appendChild(dot);
+                    }
+                }
+            });
+        }
+
+        // 切换场景
+        function showScene(sceneName) {
+            document.querySelectorAll('.scene').forEach(s => s.classList.remove('active'));
+            document.getElementById('scene-' + sceneName).classList.add('active');
+        }
+
+        // 开始游戏
+        function startGame() {
+            currentLevel = 1;
+            updateProgressBar(1);
+            showScene('catch');
+            startCatchGame();
+            startMusic(); // 点击开始时播放音乐
+        }
+
+        // 下一关
+        function nextLevel() {
+            currentLevel++;
+            updateProgressBar(currentLevel);
+
+            switch(currentLevel) {
+                case 2:
+                    showScene('whack');
+                    startWhackGame();
+                    break;
+                case 3:
+                    showScene('memory');
+                    startMemoryGame();
+                    break;
+                case 4:
+                    showScene('match');
+                    startMatchGame();
+                    break;
+                case 5:
+                    showScene('wheel');
+                    break;
+                case 6:
+                    showScene('flappy');
+                    startFlappyGame();
+                    break;
+                case 7:
+                    showScene('draw');
+                    initDrawCanvas();
+                    break;
+                case 8:
+                    showScene('lock');
+                    initLock();
+                    break;
+                case 9:
+                    showScene('quiz');
+                    startQuiz();
+                    break;
+                case 10:
+                    showScene('typing');
+                    setupTypingGame();
+                    break;
+                case 11:
+                    showScene('confession');
+                    startConfessionEffects();
+                    break;
+            }
+        }
+
+        // ==================== 第一关：接住爱心 ====================
+        let catchScore = 0;
+        let catchGameInterval;
+        let catchGameInitialized = false;
+        let catchLevelCompleted = false;
+
+        function startCatchGame() {
+            catchScore = 0;
+            catchLevelCompleted = false;
+            updateCatchScore();
+            const game = document.getElementById('catchGame');
+            const catcher = document.getElementById('catcher');
+
+            // 只在第一次添加事件监听器
+            if (!catchGameInitialized) {
+                catchGameInitialized = true;
+
+                game.addEventListener('mousemove', (e) => {
+                    const rect = game.getBoundingClientRect();
+                    let x = e.clientX - rect.left - 30;
+                    x = Math.max(0, Math.min(x, rect.width - 60));
+                    catcher.style.left = x + 'px';
+                });
+
+                game.addEventListener('touchmove', (e) => {
+                    e.preventDefault();
+                    const rect = game.getBoundingClientRect();
+                    let x = e.touches[0].clientX - rect.left - 30;
+                    x = Math.max(0, Math.min(x, rect.width - 60));
+                    catcher.style.left = x + 'px';
+                });
+            }
+
+            catchGameInterval = setInterval(() => {
+                if (catchScore >= 10 || catchLevelCompleted) return;
+                spawnFallingItem();
+            }, 800);
+        }
+
+        function spawnFallingItem() {
+            if (catchLevelCompleted) return;
+            const game = document.getElementById('catchGame');
+            const item = document.createElement('div');
+            item.className = 'falling-item';
+
+            const isHeart = Math.random() > 0.2;
+            item.textContent = isHeart ? '❤️' : '💣';
+            item.dataset.type = isHeart ? 'heart' : 'bomb';
+
+            item.style.left = (Math.random() * (game.offsetWidth - 30)) + 'px';
+            // 速度加快两倍：原来是2-3秒，现在是1-1.5秒
+            item.style.animationDuration = (1 + Math.random() * 0.5) + 's';
+
+            game.appendChild(item);
+
+            const checkCollision = setInterval(() => {
+                if (catchLevelCompleted) {
+                    clearInterval(checkCollision);
+                    return;
+                }
+                const catcher = document.getElementById('catcher');
+                const itemRect = item.getBoundingClientRect();
+                const catcherRect = catcher.getBoundingClientRect();
+
+                if (itemRect.bottom >= catcherRect.top &&
+                    itemRect.top <= catcherRect.bottom &&
+                    itemRect.right >= catcherRect.left &&
+                    itemRect.left <= catcherRect.right) {
+
+                    if (item.dataset.type === 'heart') {
+                        catchScore++;
+                        updateCatchScore();
+                        createHeartBurst(itemRect.left, itemRect.top);
+
+                        if (catchScore >= 10 && !catchLevelCompleted) {
+                            catchLevelCompleted = true;
+                            clearInterval(catchGameInterval);
+                            setTimeout(() => nextLevel(), 500);
+                        }
+                    } else {
+                        catchScore = Math.max(0, catchScore - 2);
+                        updateCatchScore();
+                    }
+
+                    clearInterval(checkCollision);
+                    item.remove();
+                }
+            }, 50);
+
+            item.addEventListener('animationend', () => {
+                clearInterval(checkCollision);
+                item.remove();
+            });
+        }
+
+        function updateCatchScore() {
+            document.getElementById('catchScore').textContent = catchScore;
+        }
+
+        function createHeartBurst(x, y) {
+            for (let i = 0; i < 5; i++) {
+                const mini = document.createElement('div');
+                mini.textContent = '💕';
+                mini.style.position = 'fixed';
+                mini.style.left = x + 'px';
+                mini.style.top = y + 'px';
+                mini.style.fontSize = '15px';
+                mini.style.pointerEvents = 'none';
+                mini.style.zIndex = '1000';
+                mini.style.transition = 'all 0.5s ease-out';
+                document.body.appendChild(mini);
+
+                setTimeout(() => {
+                    mini.style.transform = `translate(${(Math.random() - 0.5) * 100}px, ${-50 - Math.random() * 50}px)`;
+                    mini.style.opacity = '0';
+                }, 10);
+
+                setTimeout(() => mini.remove(), 500);
+            }
+        }
+
+        // ==================== 第二关：打地鼠 ====================
+        let whackScore = 0;
+        let whackGameInterval;
+        let whackGameStarted = false;
+        let whackLevelCompleted = false;
+
+        function startWhackGame() {
+            whackScore = 0;
+            whackLevelCompleted = false;
+            document.getElementById('whackScore').textContent = '0';
+
+            const countdownEl = document.getElementById('whackCountdown');
+            countdownEl.style.display = 'block';
+
+            // 重置所有爱心状态
+            const targets = document.querySelectorAll('.whack-target');
+            targets.forEach(t => {
+                t.classList.remove('show');
+                t.classList.remove('hit');
+            });
+
+            // 只在第一次添加事件监听器
+            if (!whackGameStarted) {
+                whackGameStarted = true;
+                const holes = document.querySelectorAll('.whack-hole');
+                holes.forEach(hole => {
+                    hole.addEventListener('click', () => {
+                        if (whackLevelCompleted) return;
+                        const target = hole.querySelector('.whack-target');
+                        if (target.classList.contains('show')) {
+                            target.classList.add('hit');
+                            target.classList.remove('show');
+                            whackScore++;
+                            document.getElementById('whackScore').textContent = whackScore;
+
+                            if (whackScore >= 15 && !whackLevelCompleted) {
+                                whackLevelCompleted = true;
+                                clearInterval(whackGameInterval);
+                                setTimeout(() => nextLevel(), 500);
+                            }
+                        }
+                    });
+                });
+            }
+
+            // 倒计时
+            let countdown = 3;
+            const countdownInterval = setInterval(() => {
+                countdownEl.textContent = countdown;
+                countdown--;
+                if (countdown < 0) {
+                    clearInterval(countdownInterval);
+                    countdownEl.textContent = '开始！';
+                    setTimeout(() => {
+                        countdownEl.style.display = 'none';
+                        startWhackInterval();
+                    }, 500);
+                }
+            }, 1000);
+        }
+
+        function startWhackInterval() {
+            const targets = document.querySelectorAll('.whack-target');
+
+            // 清除之前的interval
+            if (whackGameInterval) {
+                clearInterval(whackGameInterval);
+            }
+
+            whackGameInterval = setInterval(() => {
+                if (whackLevelCompleted) {
+                    clearInterval(whackGameInterval);
+                    return;
+                }
+                // 随机显示一个爱心
+                const randomIndex = Math.floor(Math.random() * targets.length);
+                const target = targets[randomIndex];
+
+                if (!target.classList.contains('show')) {
+                    target.classList.remove('hit');
+                    target.classList.add('show');
+
+                    setTimeout(() => {
+                        target.classList.remove('show');
+                    }, 800 + Math.random() * 400);
+                }
+            }, 600);
+        }
+
+        // ==================== 第三关：记忆翻牌 ====================
+        const memoryEmojis = ['💕', '💖', '🌹', '🌸', '⭐', '🎀', '🦋', '🌈'];
+        let memoryCards = [];
+        let flippedCards = [];
+        let matchedPairs = 0;
+        let memoryLevelCompleted = false;
+
+        function startMemoryGame() {
+            const grid = document.getElementById('memoryGrid');
+            grid.innerHTML = '';
+            memoryCards = [...memoryEmojis, ...memoryEmojis].sort(() => Math.random() - 0.5);
+            flippedCards = [];
+            matchedPairs = 0;
+            memoryLevelCompleted = false;
+
+            memoryCards.forEach((emoji, index) => {
+                const card = document.createElement('div');
+                card.className = 'memory-card';
+                card.dataset.index = index;
+                card.dataset.emoji = emoji;
+                card.textContent = '?';
+                card.addEventListener('click', () => flipCard(card));
+                grid.appendChild(card);
+            });
+        }
+
+        function flipCard(card) {
+            if (memoryLevelCompleted) return;
+            if (card.classList.contains('flipped') ||
+                card.classList.contains('matched') ||
+                flippedCards.length >= 2) return;
+
+            card.classList.add('flipped');
+            card.textContent = card.dataset.emoji;
+            flippedCards.push(card);
+
+            if (flippedCards.length === 2) {
+                setTimeout(checkMemoryMatch, 500);
+            }
+        }
+
+        function checkMemoryMatch() {
+            const [card1, card2] = flippedCards;
+
+            if (card1.dataset.emoji === card2.dataset.emoji) {
+                card1.classList.add('matched');
+                card2.classList.add('matched');
+                matchedPairs++;
+
+                if (matchedPairs === memoryEmojis.length && !memoryLevelCompleted) {
+                    memoryLevelCompleted = true;
+                    setTimeout(() => nextLevel(), 500);
+                }
+            } else {
+                card1.classList.remove('flipped');
+                card2.classList.remove('flipped');
+                card1.textContent = '?';
+                card2.textContent = '?';
+            }
+
+            flippedCards = [];
+        }
+
+        // ==================== 第四关：连连看 ====================
+        const matchEmojis = ['💕', '💖', '🌹', '🌸', '⭐', '🎀'];
+        let matchTiles = [];
+        let selectedTile = null;
+        let matchRemaining = 24;
+        let matchLevelCompleted = false;
+
+        function startMatchGame() {
+            const grid = document.getElementById('matchGrid');
+            grid.innerHTML = '';
+            selectedTile = null;
+            matchRemaining = 24;
+            matchLevelCompleted = false;
+            document.getElementById('matchRemaining').textContent = matchRemaining;
+
+            // 每个图案4个
+            let allEmojis = [];
+            matchEmojis.forEach(emoji => {
+                for (let i = 0; i < 4; i++) {
+                    allEmojis.push(emoji);
+                }
+            });
+            allEmojis = allEmojis.sort(() => Math.random() - 0.5);
+
+            allEmojis.forEach((emoji, index) => {
+                const tile = document.createElement('div');
+                tile.className = 'match-tile';
+                tile.dataset.emoji = emoji;
+                tile.dataset.index = index;
+                tile.textContent = emoji;
+                tile.addEventListener('click', () => selectTile(tile));
+                grid.appendChild(tile);
+            });
+        }
+
+        function selectTile(tile) {
+            if (matchLevelCompleted) return;
+            if (tile.classList.contains('matched')) return;
+
+            if (selectedTile === null) {
+                selectedTile = tile;
+                tile.classList.add('selected');
+            } else if (selectedTile === tile) {
+                selectedTile.classList.remove('selected');
+                selectedTile = null;
+            } else {
+                if (selectedTile.dataset.emoji === tile.dataset.emoji) {
+                    selectedTile.classList.add('matched');
+                    tile.classList.add('matched');
+                    selectedTile.classList.remove('selected');
+                    matchRemaining -= 2;
+                    document.getElementById('matchRemaining').textContent = matchRemaining;
+
+                    if (matchRemaining === 0 && !matchLevelCompleted) {
+                        matchLevelCompleted = true;
+                        setTimeout(() => nextLevel(), 500);
+                    }
+                    selectedTile = null;
+                } else {
+                    tile.classList.add('selected');
+                    const tempSelected = selectedTile;
+                    setTimeout(() => {
+                        tempSelected.classList.remove('selected');
+                        tile.classList.remove('selected');
+                    }, 300);
+                    selectedTile = null;
+                }
+            }
+        }
+
+        // ==================== 第五关：抽奖转盘 ====================
+        const prizes = ['再转一次', '过关！💕', '亲亲', '抱抱', '过关！💕', '摸头'];
+        let isSpinning = false;
+
+        function spinWheel() {
+            if (isSpinning) return;
+            isSpinning = true;
+
+            const wheel = document.getElementById('wheel');
+            const prizeResult = document.getElementById('prizeResult');
+            const spinBtn = document.getElementById('spinBtn');
+
+            spinBtn.disabled = true;
+            prizeResult.classList.remove('show');
+
+            // 随机角度
+            const extraSpins = 5;
+            const randomDeg = Math.floor(Math.random() * 360);
+            const totalDeg = extraSpins * 360 + randomDeg;
+
+            wheel.style.transform = `rotate(${totalDeg}deg)`;
+
+            setTimeout(() => {
+                // 计算结果
+                const normalizedDeg = randomDeg % 360;
+                const prizeIndex = Math.floor(normalizedDeg / 60);
+                const prize = prizes[prizeIndex];
+
+                prizeResult.textContent = `🎉 ${prize}`;
+                prizeResult.classList.add('show');
+                isSpinning = false;
+                spinBtn.disabled = false;
+
+                if (prize.includes('过关')) {
+                    setTimeout(() => nextLevel(), 1500);
+                }
+            }, 4000);
+        }
+
+        // ==================== 第六关：Flappy Love ====================
+        let flappyScore = 0;
+        let flappyBird, flappyGame;
+        let birdY = 150;
+        let birdVelocity = 0;
+        const gravity = 0.15; // 大幅降低重力
+        const jumpStrength = -4; // 调整跳跃力度
+        const maxFallSpeed = 3; // 限制最大下落速度
+        let flappyGameLoop;
+        let flappyPipeInterval;
+        let flappyStarted = false;
+        let flappyLevelCompleted = false;
+        let flappyGameInitialized = false;
+        let pipes = [];
+
+        function startFlappyGame() {
+            flappyScore = 0;
+            birdY = 150;
+            birdVelocity = 0;
+            flappyStarted = false;
+            flappyLevelCompleted = false;
+            pipes = [];
+
+            document.getElementById('flappyScore').textContent = '0';
+
+            flappyGame = document.getElementById('flappyGame');
+            flappyBird = document.getElementById('flappyBird');
+            const startHint = document.getElementById('flappyStartHint');
+
+            // 清除旧的管道
+            flappyGame.querySelectorAll('.flappy-pipe').forEach(p => p.remove());
+            flappyGame.querySelectorAll('.flappy-cloud').forEach(c => c.remove());
+
+            // 添加云朵装饰
+            for (let i = 0; i < 3; i++) {
+                const cloud = document.createElement('div');
+                cloud.className = 'flappy-cloud';
+                cloud.textContent = '☁️';
+                cloud.style.left = (100 + i * 150) + 'px';
+                cloud.style.top = (20 + Math.random() * 60) + 'px';
+                flappyGame.appendChild(cloud);
+            }
+
+            // 重置鸟的位置
+            flappyBird.style.top = birdY + 'px';
+            flappyBird.classList.remove('flap', 'fall');
+
+            startHint.style.display = 'block';
+
+            // 只在第一次初始化时添加事件
+            if (!flappyGameInitialized) {
+                flappyGameInitialized = true;
+
+                flappyGame.addEventListener('click', flappyJump);
+                document.addEventListener('keydown', (e) => {
+                    if (e.code === 'Space' && document.getElementById('scene-flappy').classList.contains('active')) {
+                        e.preventDefault();
+                        flappyJump();
+                    }
+                });
+            }
+        }
+
+        function flappyJump() {
+            if (flappyLevelCompleted) return;
+
+            const startHint = document.getElementById('flappyStartHint');
+
+            if (!flappyStarted) {
+                flappyStarted = true;
+                startHint.style.display = 'none';
+                startFlappyLoop();
+            }
+
+            birdVelocity = jumpStrength;
+            flappyBird.classList.add('flap');
+            flappyBird.classList.remove('fall');
+
+            setTimeout(() => {
+                flappyBird.classList.remove('flap');
+            }, 150);
+        }
+
+        function startFlappyLoop() {
+            // 清除之前的循环
+            if (flappyGameLoop) cancelAnimationFrame(flappyGameLoop);
+            if (flappyPipeInterval) clearInterval(flappyPipeInterval);
+
+            // 生成管道，间隔2.5秒
+            flappyPipeInterval = setInterval(() => {
+                if (!flappyLevelCompleted && flappyStarted) {
+                    createFlappyPipe();
+                }
+            }, 2500);
+
+            // 游戏主循环
+            function gameLoop() {
+                if (flappyLevelCompleted) return;
+
+                // 重力
+                birdVelocity += gravity;
+                // 限制最大下落速度
+                if (birdVelocity > maxFallSpeed) {
+                    birdVelocity = maxFallSpeed;
+                }
+                birdY += birdVelocity;
+
+                // 限制边界
+                const gameHeight = flappyGame.offsetHeight - 40; // 减去地面高度
+                if (birdY < 0) {
+                    birdY = 0;
+                    birdVelocity = 0;
+                }
+                if (birdY > gameHeight - 5) {
+                    // 撞到地面，重置
+                    resetFlappyBird();
+                    return;
+                }
+
+                flappyBird.style.top = birdY + 'px';
+
+                // 下落时旋转
+                if (birdVelocity > 1.5) {
+                    flappyBird.classList.add('fall');
+                } else {
+                    flappyBird.classList.remove('fall');
+                }
+
+                // 移动管道并检测碰撞
+                updatePipes();
+
+                flappyGameLoop = requestAnimationFrame(gameLoop);
+            }
+
+            gameLoop();
+        }
+
+        function createFlappyPipe() {
+            const gameHeight = flappyGame.offsetHeight - 40;
+            const gapHeight = 180; // 再次增大缺口高度
+            const minTopHeight = 30;
+            const maxTopHeight = gameHeight - gapHeight - 30;
+            const topHeight = minTopHeight + Math.random() * (maxTopHeight - minTopHeight);
+
+            const pipeX = flappyGame.offsetWidth;
+
+            // 上管道
+            const topPipe = document.createElement('div');
+            topPipe.className = 'flappy-pipe flappy-pipe-top';
+            topPipe.style.height = topHeight + 'px';
+            topPipe.style.left = pipeX + 'px';
+            flappyGame.appendChild(topPipe);
+
+            // 下管道
+            const bottomPipe = document.createElement('div');
+            bottomPipe.className = 'flappy-pipe flappy-pipe-bottom';
+            bottomPipe.style.height = (gameHeight - topHeight - gapHeight) + 'px';
+            bottomPipe.style.left = pipeX + 'px';
+            flappyGame.appendChild(bottomPipe);
+
+            pipes.push({
+                top: topPipe,
+                bottom: bottomPipe,
+                x: pipeX,
+                passed: false,
+                topHeight: topHeight,
+                gapHeight: gapHeight
+            });
+        }
+
+        function updatePipes() {
+            const birdLeft = 80 + 8; // 缩小碰撞体积，更宽松
+            const birdRight = birdLeft + 20;
+            const birdTop = birdY + 8;
+            const birdBottom = birdY + 27;
+            const gameHeight = flappyGame.offsetHeight - 40;
+
+            pipes.forEach((pipe, index) => {
+                pipe.x -= 2.5; // 管道移动速度稍微降低
+                pipe.top.style.left = pipe.x + 'px';
+                pipe.bottom.style.left = pipe.x + 'px';
+
+                const pipeLeft = pipe.x;
+                const pipeRight = pipe.x + 60;
+
+                // 检测碰撞
+                if (birdRight > pipeLeft && birdLeft < pipeRight) {
+                    // 在管道范围内
+                    const gapTop = pipe.topHeight + 35; // 碰撞判定更宽松
+                    const gapBottom = pipe.topHeight + pipe.gapHeight - 35;
+
+                    if (birdTop < gapTop || birdBottom > gapBottom) {
+                        // 碰撞！
+                        resetFlappyBird();
+                        return;
+                    }
+                }
+
+                // 计分
+                if (!pipe.passed && pipe.x + 60 < 80) {
+                    pipe.passed = true;
+                    flappyScore++;
+                    document.getElementById('flappyScore').textContent = flappyScore;
+
+                    // 通关检测
+                    if (flappyScore >= 5 && !flappyLevelCompleted) {
+                        flappyLevelCompleted = true;
+                        clearInterval(flappyPipeInterval);
+                        cancelAnimationFrame(flappyGameLoop);
+                        setTimeout(() => nextLevel(), 800);
+                    }
+                }
+
+                // 移除屏幕外的管道
+                if (pipe.x < -80) {
+                    pipe.top.remove();
+                    pipe.bottom.remove();
+                    pipes.splice(index, 1);
+                }
+            });
+        }
+
+        function resetFlappyBird() {
+            // 游戏重置
+            birdY = 150;
+            birdVelocity = 0;
+            flappyStarted = false;
+            flappyBird.style.top = birdY + 'px';
+            flappyBird.classList.remove('flap', 'fall');
+
+            // 清除管道
+            pipes.forEach(pipe => {
+                pipe.top.remove();
+                pipe.bottom.remove();
+            });
+            pipes = [];
+
+            clearInterval(flappyPipeInterval);
+            cancelAnimationFrame(flappyGameLoop);
+
+            // 显示提示
+            document.getElementById('flappyStartHint').style.display = 'block';
+            document.getElementById('flappyStartHint').textContent = '再试一次！点击开始';
+        }
+
+        // ==================== 第七关：画爱心 ====================
+        let canvas, ctx;
+        let isDrawing = false;
+        let lastX = 0, lastY = 0;
+        let drawCanvasInitialized = false;
+        let drawLevelCompleted = false;
+
+        function initDrawCanvas() {
+            canvas = document.getElementById('drawCanvas');
+            ctx = canvas.getContext('2d');
+            ctx.strokeStyle = '#e91e63';
+            ctx.lineWidth = 15;
+            ctx.lineCap = 'round';
+            ctx.lineJoin = 'round';
+
+            // 清空画布
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            document.getElementById('drawProgressBar').style.width = '0%';
+            drawLevelCompleted = false;
+
+            if (!drawCanvasInitialized) {
+                drawCanvasInitialized = true;
+                canvas.addEventListener('mousedown', startDraw);
+                canvas.addEventListener('mousemove', draw);
+                canvas.addEventListener('mouseup', stopDraw);
+                canvas.addEventListener('mouseleave', stopDraw);
+
+                canvas.addEventListener('touchstart', handleTouchStart);
+                canvas.addEventListener('touchmove', handleTouchMove);
+                canvas.addEventListener('touchend', stopDraw);
+            }
+        }
+
+        function startDraw(e) {
+            isDrawing = true;
+            [lastX, lastY] = [e.offsetX, e.offsetY];
+        }
+
+        function draw(e) {
+            if (!isDrawing || drawLevelCompleted) return;
+            ctx.beginPath();
+            ctx.moveTo(lastX, lastY);
+            ctx.lineTo(e.offsetX, e.offsetY);
+            ctx.stroke();
+            [lastX, lastY] = [e.offsetX, e.offsetY];
+            checkDrawProgress();
+        }
+
+        function handleTouchStart(e) {
+            e.preventDefault();
+            const rect = canvas.getBoundingClientRect();
+            const touch = e.touches[0];
+            isDrawing = true;
+            lastX = touch.clientX - rect.left;
+            lastY = touch.clientY - rect.top;
+        }
+
+        function handleTouchMove(e) {
+            if (!isDrawing || drawLevelCompleted) return;
+            e.preventDefault();
+            const rect = canvas.getBoundingClientRect();
+            const touch = e.touches[0];
+            const x = touch.clientX - rect.left;
+            const y = touch.clientY - rect.top;
+
+            ctx.beginPath();
+            ctx.moveTo(lastX, lastY);
+            ctx.lineTo(x, y);
+            ctx.stroke();
+
+            lastX = x;
+            lastY = y;
+            checkDrawProgress();
+        }
+
+        function stopDraw() {
+            isDrawing = false;
+        }
+
+        function checkDrawProgress() {
+            if (drawLevelCompleted) return;
+            const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+            const pixels = imageData.data;
+            let filledPixels = 0;
+
+            for (let i = 3; i < pixels.length; i += 4) {
+                if (pixels[i] > 0) filledPixels++;
+            }
+
+            const percentage = (filledPixels / (canvas.width * canvas.height)) * 100;
+            const progressBar = document.getElementById('drawProgressBar');
+            progressBar.style.width = Math.min(percentage * 2.5, 100) + '%';
+
+            if (percentage >= 24 && !drawLevelCompleted) {
+                drawLevelCompleted = true;
+                setTimeout(() => nextLevel(), 500);
+            }
+        }
+
+        function clearCanvas() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            document.getElementById('drawProgressBar').style.width = '0%';
+        }
+
+        // ==================== 第八关：爱情密码 ====================
+        const correctPassword = '0221';
+        let lockInitialized = false;
+        let lockLevelCompleted = false;
+
+        function initLock() {
+            lockLevelCompleted = false;
+            // 重置密码为0000
+            document.querySelectorAll('.lock-digit').forEach(digit => {
+                digit.textContent = '0';
+            });
+
+            if (!lockInitialized) {
+                lockInitialized = true;
+                document.querySelectorAll('.lock-digit').forEach(digit => {
+                    digit.addEventListener('click', () => {
+                        if (lockLevelCompleted) return;
+                        let current = parseInt(digit.textContent);
+                        digit.textContent = (current + 1) % 10;
+                    });
+                });
+            }
+        }
+
+        function checkLock() {
+            if (lockLevelCompleted) return;
+            const digits = document.querySelectorAll('.lock-digit');
+            const password = Array.from(digits).map(d => d.textContent).join('');
+
+            if (password === correctPassword) {
+                lockLevelCompleted = true;
+                nextLevel();
+            } else {
+                digits.forEach(d => {
+                    d.style.animation = 'shake 0.5s';
+                    setTimeout(() => d.style.animation = '', 500);
+                });
+            }
+        }
+
+        // ==================== 第九关：爱情问答 ====================
+        const quizQuestions = [
+            {
+                question: "我们第一次见面是在哪里？",
+                options: ["学校", "咖啡店", "车站", "网上"],
+                correct: 2
+            },
+            {
+                question: "我最喜欢吃的是什么？",
+                options: ["火锅", "虾", "寿司", "披萨"],
+                correct: 1
+            },
+            {
+                question: "我们的纪念日是哪一天？",
+                options: ["1月14日", "2月14日", "2月21日", "3月14日"],
+                correct: 2
+            },
+            {
+                question: "我喜欢你的第一个理由是？",
+                options: ["你的笑容", "你的温柔", "你的聪明", "全部都是"],
+                correct: 3
+            }
+        ];
+
+        let currentQuizIndex = 0;
+        let quizLevelCompleted = false;
+
+        function startQuiz() {
+            currentQuizIndex = 0;
+            quizLevelCompleted = false;
+            showQuizQuestion();
+        }
+
+        function showQuizQuestion() {
+            const container = document.getElementById('quizContent');
+            const q = quizQuestions[currentQuizIndex];
+
+            container.innerHTML = `
+                <h3 style="color: #e91e63; margin-bottom: 20px;">问题 ${currentQuizIndex + 1}/${quizQuestions.length}</h3>
+                <p style="font-size: 18px; margin-bottom: 20px;">${q.question}</p>
+                ${q.options.map((opt, i) => `
+                    <button class="quiz-option" onclick="checkQuizAnswer(${i})">${opt}</button>
+                `).join('')}
+            `;
+        }
+
+        function checkQuizAnswer(index) {
+            if (quizLevelCompleted) return;
+            const q = quizQuestions[currentQuizIndex];
+            const buttons = document.querySelectorAll('.quiz-option');
+
+            buttons.forEach((btn, i) => {
+                btn.disabled = true;
+                if (i === q.correct) {
+                    btn.classList.add('correct');
+                } else if (i === index && index !== q.correct) {
+                    btn.classList.add('wrong');
+                }
+            });
+
+            setTimeout(() => {
+                if (quizLevelCompleted) return;
+                if (index === q.correct) {
+                    currentQuizIndex++;
+                    if (currentQuizIndex < quizQuestions.length) {
+                        showQuizQuestion();
+                    } else {
+                        quizLevelCompleted = true;
+                        nextLevel();
+                    }
+                } else {
+                    showQuizQuestion();
+                }
+            }, 1000);
+        }
+
+        // ==================== 第十关：打字表白 ====================
+        const typingPhrase = "我爱你博雅";
+        let typingInitialized = false;
+        let typingLevelCompleted = false;
+
+        function setupTypingGame() {
+            const input = document.getElementById('typingInput');
+            input.value = '';
+            typingLevelCompleted = false;
+
+            if (!typingInitialized) {
+                typingInitialized = true;
+                input.addEventListener('input', () => {
+                    if (typingLevelCompleted) return;
+                    if (input.value === typingPhrase) {
+                        typingLevelCompleted = true;
+                        nextLevel();
+                    }
+                });
+            }
+
+            input.focus();
+        }
+
+        // ==================== 最终表白页面 ====================
+        function startConfessionEffects() {
+            for (let i = 0; i < 15; i++) {
+                setTimeout(() => createFirework(), i * 200);
+            }
+            createConfetti();
+        }
+
+        function createFirework() {
+            const x = Math.random() * window.innerWidth;
+            const y = Math.random() * window.innerHeight * 0.5;
+            const colors = ['#ff6b6b', '#feca57', '#48dbfb', '#ff9ff3', '#54a0ff', '#5f27cd'];
+
+            for (let i = 0; i < 30; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'firework-particle';
+                particle.style.left = x + 'px';
+                particle.style.top = y + 'px';
+                particle.style.background = colors[Math.floor(Math.random() * colors.length)];
+
+                const angle = (Math.PI * 2 / 30) * i;
+                const distance = 50 + Math.random() * 100;
+                particle.style.setProperty('--tx', Math.cos(angle) * distance + 'px');
+                particle.style.setProperty('--ty', Math.sin(angle) * distance + 'px');
+
+                document.body.appendChild(particle);
+                setTimeout(() => particle.remove(), 1000);
+            }
+        }
+
+        function createConfetti() {
+            const container = document.getElementById('confetti');
+            const colors = ['#ff6b6b', '#feca57', '#48dbfb', '#ff9ff3', '#54a0ff', '#5f27cd', '#00d2d3'];
+
+            for (let i = 0; i < 150; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti-piece';
+                    confetti.style.left = Math.random() * 100 + '%';
+                    confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.animationDelay = Math.random() * 2 + 's';
+                    container.appendChild(confetti);
+
+                    setTimeout(() => confetti.remove(), 6000);
+                }, i * 30);
+            }
+        }
+
+        function sayYes() {
+            for (let i = 0; i < 30; i++) {
+                setTimeout(() => createFirework(), i * 100);
+            }
+            createConfetti();
+
+            const btn = document.querySelector('.btn-yes');
+            btn.textContent = '💕💕💕 永远在一起 💕💕💕';
+            btn.style.fontSize = '28px';
+        }
+
+        // "让我考虑"按钮会逃跑
+        const btnNo = document.getElementById('btnNo');
+        btnNo.addEventListener('mouseover', () => {
+            btnNo.style.position = 'relative';
+            btnNo.style.left = (Math.random() - 0.5) * 300 + 'px';
+            btnNo.style.top = (Math.random() - 0.5) * 150 + 'px';
+        });
+
+        btnNo.addEventListener('touchstart', (e) => {
+            e.preventDefault();
+            btnNo.style.position = 'relative';
+            btnNo.style.left = (Math.random() - 0.5) * 200 + 'px';
+            btnNo.style.top = (Math.random() - 0.5) * 100 + 'px';
+        });
+
+        // ==================== 初始化 ====================
+        createStars();
+        createFloatingHearts();
+
+        // 音乐控制
+        const musicToggle = document.getElementById('musicToggle');
+        let isMusicPlaying = false;
+
+        // 创建背景音乐 - 把 bgm.mp3 放到和 index.html 同一个文件夹
+        const bgMusic = new Audio('bgm.mp3');
+        bgMusic.loop = true; // 循环播放
+        bgMusic.volume = 0.5; // 音量 50%
+
+        // 开始播放音乐的函数
+        function startMusic() {
+            if (!isMusicPlaying) {
+                bgMusic.play();
+                isMusicPlaying = true;
+                musicToggle.textContent = '🔊';
+            }
+        }
+
+        musicToggle.addEventListener('click', () => {
+            isMusicPlaying = !isMusicPlaying;
+            musicToggle.textContent = isMusicPlaying ? '🔊' : '🎵';
+
+            if (isMusicPlaying) {
+                bgMusic.play();
+            } else {
+                bgMusic.pause();
+            }
+        });
+    </script>
+</body>
+</html>
